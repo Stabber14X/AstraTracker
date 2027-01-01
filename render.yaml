@@ -1,0 +1,51 @@
+# Render Blueprint — Deploy BOTH NestJS Backend & Next.js Frontend directly from GitHub
+# Connect your GitHub repository at https://dashboard.render.com/blueprints
+services:
+  - type: web
+    name: astratracker-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /api/v1/diagnostics/health
+    envVars:
+      - key: PORT
+        value: "4000"
+      - key: NODE_ENV
+        value: production
+      - key: NASA_API_KEY
+        value: DEMO_KEY
+      - key: ASTRATRACKER_API_KEY
+        generateValue: true
+      - key: RABBITMQ_ENABLED
+        value: "false"
+      - key: SQLITE_DB_PATH
+        value: /tmp/astratracker.sqlite
+      - key: CORS_ORIGIN
+        value: "*"
+
+  - type: web
+    name: astratracker-web
+    runtime: node
+    rootDir: frontend
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start -- -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: astratracker-api
+          property: host
+      - key: NEXT_PUBLIC_WS_URL
+        fromService:
+          type: web
+          name: astratracker-api
+          property: host
+      - key: NEXT_PUBLIC_API_KEY
+        fromService:
+          type: web
+          name: astratracker-api
+          envVarKey: ASTRATRACKER_API_KEY

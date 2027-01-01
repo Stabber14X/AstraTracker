@@ -1,0 +1,57 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: astratracker-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: astra
+      RABBITMQ_DEFAULT_PASS: astra_secret
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: astratracker-backend
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      NODE_ENV: production
+      CORS_ORIGIN: http://localhost:3000
+      NASA_API_KEY: ${NASA_API_KEY:-DEMO_KEY}
+      ASTRATRACKER_API_KEY: ${ASTRATRACKER_API_KEY:-astra-science-dev-key}
+      RABBITMQ_ENABLED: "true"
+      RABBITMQ_URL: amqp://astra:astra_secret@rabbitmq:5672
+      SQLITE_DB_PATH: /app/data/astratracker.sqlite
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    volumes:
+      - backend_data:/app/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:4000
+        NEXT_PUBLIC_WS_URL: http://localhost:4000
+        NEXT_PUBLIC_API_KEY: ${ASTRATRACKER_API_KEY:-astra-science-dev-key}
+    container_name: astratracker-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  rabbitmq_data:
+  backend_data:
