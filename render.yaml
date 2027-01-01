@@ -30,20 +30,15 @@ services:
     rootDir: frontend
     plan: free
     buildCommand: npm ci && npm run build
-    startCommand: npm run start -- -p $PORT
+    startCommand: npx next start -H 0.0.0.0 -p $PORT
     envVars:
       - key: NODE_VERSION
         value: "24"
+      # Replace with your actual public Render backend URL if Render assigns a suffix (e.g. https://astratracker-api-xxxx.onrender.com)
       - key: NEXT_PUBLIC_API_URL
-        fromService:
-          type: web
-          name: astratracker-api
-          property: host
+        value: https://astratracker-api.onrender.com
       - key: NEXT_PUBLIC_WS_URL
-        fromService:
-          type: web
-          name: astratracker-api
-          property: host
+        value: https://astratracker-api.onrender.com
       - key: NEXT_PUBLIC_API_KEY
         fromService:
           type: web
