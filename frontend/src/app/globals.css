@@ -1,10 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --bg-space: #050914;
-  --bg-panel: #0b1224;
-  --bg-card: #101a32;
-  --border-subtle: rgba(56, 189, 248, 0.16);
+  /* Astro UXDS + Blueprint Tactical Dark Elevation Scale */
+  --surface-void: #05070c;
+  --surface-base: #090d16;
+  --surface-panel: #0d1320;
+  --surface-elevated: #121a2b;
+  --surface-inset: #070b13;
+  --surface-hover: #182236;
+
+  /* Quiet Hairline Chrome */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --border-accent: rgba(56, 189, 248, 0.38);
+
+  /* Semantic Telemetry Tokens (WCAG AA on Dark) */
+  --ink-primary: #eef4fc;
+  --ink-secondary: #94a3b8;
+  --ink-muted: #64748b;
+
+  --status-nominal: #10b981;
+  --status-standby: #38bdf8;
+  --status-caution: #f59e0b;
+  --status-critical: #f43f5e;
+  --status-system: #8b5cf6;
 }
 
 * {
@@ -15,27 +35,130 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--bg-space);
-  color: #e2e8f0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--surface-void);
+  color: var(--ink-primary);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
 }
 
 .font-mono-tabular {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 1, "tnum" 1;
 }
 
-/* Custom subtle aerospace scrollbars */
+/* Precision Surface Primitives */
+.hud-panel {
+  background: linear-gradient(180deg, rgba(16, 23, 38, 0.94) 0%, rgba(11, 17, 29, 0.97) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.hud-panel-elevated {
+  background: linear-gradient(180deg, rgba(20, 29, 46, 0.97) 0%, rgba(13, 19, 32, 0.98) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 16px 40px -12px rgba(0, 0, 0, 0.7);
+}
+
+.hud-inset {
+  background: rgba(6, 10, 18, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.09);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.hud-glass {
+  background: rgba(8, 12, 22, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.hud-void-bg {
+  background-color: var(--surface-void);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.08), transparent 70%),
+    radial-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+/* Precision Micro-Animations */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes radarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes subtleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-radar-sweep {
+  animation: radarSweep 7s linear infinite;
+}
+
+.animate-fade-in {
+  animation: subtleFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Keyboard Focus Ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(56, 189, 248, 0.75);
+  outline-offset: 1px;
+}
+
+/* Precision Aerospace Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #070c18;
+  background: #060911;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e3259;
+  background: #1e2a40;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {

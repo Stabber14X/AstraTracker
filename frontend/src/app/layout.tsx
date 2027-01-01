@@ -1,10 +1,29 @@
 import type { Metadata } from 'next';
+import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: 'AstraTracker | Real-Time Orbital Mechanics & Space Domain Awareness',
+  title: 'AstraTracker | Space Domain Awareness & Orbital Mechanics Observatory',
   description:
-    'Scientific Space Domain Awareness platform powered by SGP4/SDP4 propagation, live CelesTrak & NASA Open APIs, NestJS Lifecycles, RabbitMQ AMQP messaging, and Next.js.',
+    'Mission-grade Space Domain Awareness platform powered by SGP4/SDP4 propagation, live CelesTrak & NASA Open APIs, NestJS Lifecycles, RabbitMQ AMQP messaging, and Next.js.',
 };
 
 export default function RootLayout({
@@ -13,8 +32,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#050914] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+    <html
+      lang="en"
+      className={`dark ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#05070c] text-[#e6edf6] antialiased selection:bg-sky-500/30 selection:text-sky-100">
         {children}
       </body>
     </html>

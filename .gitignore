@@ -8,5 +8,6 @@ backend/data/*.sqlite
 backend/data/*.sqlite-wal
 backend/data/*.sqlite-shm
 *.log
+*.tsbuildinfo
 .DS_Store
 Thumbs.db
