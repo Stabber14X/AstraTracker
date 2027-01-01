@@ -1,5 +1,8 @@
 # AstraTracker — Real-Time Orbital Mechanics & Space Domain Awareness Platform
 
+[![AstraTracker CI & Container Build](https://github.com/Stabber14X/AstraTracker/actions/workflows/ci.yml/badge.svg)](https://github.com/Stabber14X/AstraTracker/actions/workflows/ci.yml)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Stabber14X/AstraTracker)
+
 **AstraTracker** is a full-stack scientific Space Domain Awareness (SDA) observatory built with **Next.js 15 (App Router, TypeScript, Tailwind CSS)** on the frontend and **NestJS 11 (TypeScript, SGP4/SDP4, RabbitMQ AMQP, Socket.IO, SQLite WAL, Swagger OpenAPI)** on the backend.
 
 It is engineered both as a **genuinely useful scientific tracking instrument** and a **complete showcase of production NestJS architecture**.
